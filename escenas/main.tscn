@@ -1,0 +1,167 @@
+[gd_scene load_steps=15 format=3 uid="uid://dp7l74kkrsx1r"]
+
+[ext_resource type="Texture2D" uid="uid://cltfla0h6sk7" path="res://textures/clean_asphalt_diff_2k.jpg" id="1_0kxa1"]
+[ext_resource type="Texture2D" uid="uid://dh36kg1ha7vst" path="res://textures/old_stone_wall_diff_2k.jpg" id="2_jumxm"]
+[ext_resource type="Script" uid="uid://dvji2w1f8drmn" path="res://addons/proto_controller-20260113T144838Z-1-001/proto_controller/proto_controller.gd" id="3_a8p2b"]
+[ext_resource type="PackedScene" uid="uid://3fq4aog25qgr" path="res://escenas/miniGun.tscn" id="3_jumxm"]
+[ext_resource type="Script" uid="uid://c83kjje0g6ryb" path="res://scripts/enemy_spawner.gd" id="4_dkga6"]
+[ext_resource type="PackedScene" uid="uid://b08iadxeq0ydx" path="res://escenas/enemy.tscn" id="5_a8p2b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqdig"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_d7u15"]
+sky_material = SubResource("ProceduralSkyMaterial_eqdig")
+
+[sub_resource type="Environment" id="Environment_0kxa1"]
+background_mode = 2
+sky = SubResource("Sky_d7u15")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26pgj"]
+albedo_texture = ExtResource("1_0kxa1")
+uv1_scale = Vector3(1.895, 1.895, 1.895)
+uv1_offset = Vector3(0.3, -0.215, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dkga6"]
+albedo_texture = ExtResource("2_jumxm")
+uv1_scale = Vector3(1.795, 1.795, 1.795)
+uv1_offset = Vector3(2.17, 0.64, 0.88)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0kxa1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.907044, 0.41607964, -0.06441253, 0, 0.15298583, 0.9882284, 0.42103592, 0.8963666, -0.13876487, 0, 379.46594, 0)
+shadow_enabled = true
+
+[node name="WALLS" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -0.3908844, 0.97097015, -0.25608826)
+use_collision = true
+size = Vector3(20, 0.5, 20)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-1.0229824e-07, 0, 0.5389222, 0, 2.5182047, 0, -2.3403108, 0, -2.3557037e-08, 101.91722, 8.926601, 70.65195)
+size = Vector3(110.36331, 6.3271484, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(2.3403108, 0, 0, 0, 2.5182047, 0, 0, 0, 0.5389222, -0.8258343, 8.677584, 199.3397)
+size = Vector3(87.15062, 6.3271484, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.28227657, 0, -0.99510163, 0, 4.672668, 0, 10.575146, 0, -0.026561704, 332.75293, 60.605755, 398.77576)
+size = Vector3(34.079155, 25, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(2.167, 0, 0, 0, 0.45480374, 0, 0, 0, 0.24, -3.122, 6.4081345, -55.25088)
+size = Vector3(89.581, 25, 0.001)
+material = SubResource("StandardMaterial3D_dkga6")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(9.040035, 0, 0, 0, 4.6726685, 0, 0, 0, 1, -3.121582, 60.478424, 576.0751)
+size = Vector3(89.581, 25, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-3.9515248e-07, 0, 0.8576213, 0, 4.672668, 0, -9.040035, 0, -3.748782e-08, -410.5233, 60.478424, 229.48216)
+size = Vector3(86.44284, 25, 1)
+
+[node name="ProtoController" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.07, 0)
+collision_layer = 5
+script = ExtResource("3_a8p2b")
+
+[node name="Mesh" type="MeshInstance3D" parent="ProtoController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="ProtoController"]
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="ProtoController"]
+transform = Transform3D(1, 0, 0, 0, 0.025, 0, 0, 0, 1, 0, 0.665, 0)
+
+[node name="Camera3D" type="Camera3D" parent="ProtoController/Head"]
+transform = Transform3D(1, 0, 0, 0, 40, 0, 0, 0, 1, 0, -4.1089935, 0)
+
+[node name="miniGun" parent="ProtoController/Head/Camera3D" instance=ExtResource("3_jumxm")]
+transform = Transform3D(-1.8358783e-08, 0, 0.75, 0, 0.75, 0, -0.42, 0, -3.278354e-08, 0, -0.15, -0.29)
+
+[node name="RayCast3D" type="RayCast3D" parent="ProtoController/Head/Camera3D"]
+debug_shape_custom_color = Color(0.84263474, 3.5616756e-06, 4.813075e-07, 1)
+
+[node name="EnemySpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9216168, 0)
+script = ExtResource("4_dkga6")
+enemy = ExtResource("5_a8p2b")
+
+[node name="Marker3D" type="Marker3D" parent="EnemySpawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.041954, 1.4086254, 64.48091)
+
+[node name="EnemySpawner2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9216168, 42.341335)
+script = ExtResource("4_dkga6")
+enemy = ExtResource("5_a8p2b")
+
+[node name="Marker3D" type="Marker3D" parent="EnemySpawner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.155, 1.184041, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 561.0
+offset_top = 302.0
+offset_right = 581.0
+offset_bottom = 304.0
+color = Color(0.627451, 0, 0.18039216, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.25
+anchor_bottom = 0.5
+offset_left = 570.0
+offset_top = 293.0
+offset_right = 562.0
+offset_bottom = 293.0
+color = Color(0.627451, 0, 0.18039216, 1)
+
+[node name="Control2" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control2"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 63.0
+offset_bottom = 28.0
+text = "HP: 100"
